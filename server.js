@@ -71,9 +71,24 @@ function sign(value) {
   return crypto.createHmac("sha256", SESSION_SECRET).update(value).digest("hex");
 }
 function validGateToken(token) {
-  if (!token || typeof token !== "string" || token.length > 200) return false;
-  const row = db.prepare("SELECT * FROM gate_sessions WHERE token=?").get(token);
-  return !!row && !row.completed && Date.now() - row.created_at < 2 * 3600_000;
+  if (!token || typeof token !== "string" || token.length > 200) {
+    return false;
+  }
+
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+
+  const [raw, signature] = parts;
+
+  if (!safeEqual(signature, sign(raw))) return false;
+
+  const row = db.prepare(
+    "SELECT * FROM gate_sessions WHERE token=?"
+  ).get(token);
+
+  return !!row &&
+    row.completed < 4 &&
+    Date.now() - row.created_at < 2 * 3600_000;
 }
 app.get("/api/config", (req,res) => {
   res.json({ steps: 4, configured: gateUrls().every(Boolean), keyTtlHours: TTL_HOURS });
@@ -90,24 +105,37 @@ app.post("/api/gate/start", (req,res) => {
 // completion occurred. For production, replace this with signed callbacks from the
 // authorized link provider.
 app.post("/api/gate/step", (req,res) => {
-  const { token, step } = req.body || {};
-  if (!validGateToken(token)) return res.status(400).json({ error: "Phiên không hợp lệ hoặc đã hết hạn." });
-  if (![1,2,3,4].includes(Number(step))) return res.status(400).json({ error: "Bước không hợp lệ." });
-  const row = db.prepare("SELECT * FROM gate_sessions WHERE token=?").get(token);
-  const prior = row.completed || 0;
-  if (Number(step) !== prior + 1) return res.status(409).json({ error: "Hãy hoàn thành các bước theo thứ tự." });
-  if (step === 4) {
-    db.prepare("UPDATE gate_sessions SET completed=1 WHERE token=?").run(token);
-    return res.json({ completed: true });
-  }
-  // Store progress in completed as the number of steps returned from.
-  db.prepare("UPDATE gate_sessions SET completed=? WHERE token=?").run(Number(step), token);
-  res.json({ completed: false, nextStep: Number(step)+1 });
+  const stepNumber = Number(step);
+
+if (![1, 2, 3, 4].includes(stepNumber)) {
+  return res.status(400).json({
+    error: "Bước không hợp lệ."
+  });
+}
+
+const row = db.prepare(
+  "SELECT * FROM gate_sessions WHERE token=?"
+).get(token);
+
+if (stepNumber !== row.completed + 1) {
+  return res.status(409).json({
+    error: "Hãy hoàn thành các bước theo thứ tự."
+  });
+}
+
+db.prepare(
+  "UPDATE gate_sessions SET completed=? WHERE token=?"
+).run(stepNumber, token);
+
+res.json({
+  completed: stepNumber === 4,
+  nextStep: stepNumber < 4 ? stepNumber + 1 : null
 });
 app.post("/api/gate/claim", (req,res) => {
   const { token } = req.body || {};
   const row = db.prepare("SELECT * FROM gate_sessions WHERE token=?").get(token);
-  if (!row || !row.completed || row.used || Date.now()-row.created_at > 2*3600_000)
+  if (!row || row.completed !== 4 || row.used ||
+    Date.now() - row.created_at > 2 * 3600_000) {
     return res.status(400).json({ error: "Chưa hoàn thành đủ 4 bước hoặc phiên đã được sử dụng." });
   const result = createKey("Issued through four-step MONTER gate");
   db.prepare("UPDATE gate_sessions SET used=1 WHERE token=?").run(token);
