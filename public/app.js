@@ -1,8 +1,0 @@
-const $=s=>document.querySelector(s);let token=null, links=[], current=0;
-async function post(url,data){const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw new Error(j.error||"Có lỗi xảy ra");return j}
-function status(t){$("#status").textContent=t}
-function mark(){document.querySelectorAll(".step").forEach((e,i)=>e.style.borderColor=i<current?"#268fe8":"#293d58")}
-$("#start").onclick=async()=>{try{$("#start").disabled=true;status("Đang tạo phiên...");const d=await post("/api/gate/start",{});token=d.token;links=d.links;current=0;await doStep()}catch(e){status(e.message);$("#start").disabled=false}};
-async function doStep(){if(current>=4)return;const n=current+1;status(`Đang mở liên kết ${n}/4...`);window.open(links[current],"_blank");$("#start").textContent=`TÔI ĐÃ QUAY LẠI TỪ LINK ${n}`;$("#start").disabled=false;$("#start").onclick=async()=>{try{$("#start").disabled=true;await post("/api/gate/step",{token,step:n});current++;mark();if(current<4){await doStep()}else{status("Đã hoàn thành 4 bước. Đang cấp key...");const d=await post("/api/gate/claim",{token});$("#key").textContent=d.key;$("#expiry").textContent="Hết hạn: "+new Date(d.expiresAt).toLocaleString("vi-VN");$("#result").classList.remove("hidden");status("Đã tạo key MONTER.");$("#start").classList.add("hidden")}}catch(e){status(e.message);$("#start").disabled=false}}}
-$("#copy").onclick=async()=>{await navigator.clipboard.writeText($("#key").textContent);$("#copy").textContent="ĐÃ SAO CHÉP"};
-fetch("/api/config").then(r=>r.json()).then(c=>{if(!c.configured){status("Hệ thống chưa được quản trị viên cấu hình đủ 4 link.");$("#start").disabled=true}});
