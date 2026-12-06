@@ -91,6 +91,62 @@ window.MONTER_GAMES = [
     ]
   },
   {
+    "type": "game",
+    "category": "pubg",
+    "group": "",
+    "name": "Hack Pubg VNHAX 4.7",
+    "description": "Lưu Ý : GET KEY CHỌN CÁI NÀO CÓ [ PUBG VNHAX ]",
+    "image": "assets/images/pubg-vnhax.PNG",
+    "cover": "assets/images/pubg-vnhax.PNG",
+    "icon": "",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link Trực Tiếp",
+        "url": "https://appinstall.cloud/install/jp2tnws33333",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/jauuq98e",
+        "className": "key"
+      },
+      {
+        "label": "Link iPA",
+        "url": "https://appinstall.cloud/install/jp2tnws33333",
+        "className": "ipa"
+      }
+    ]
+  },
+  {
+     "type": "game",
+    "category": "pubg",
+    "group": "",
+    "name": "Hack Pubg Oasis 4.7",
+    "description": "Lưu Ý : GET KEY CHỌN CÁI NÀO CÓ [ PUBG OASIS ]",
+    "image": "assets/images/pubg-oasis.PNG",
+    "cover": "assets/images/pubg-oasis.PNG",
+    "icon": "",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link Trực Tiếp",
+        "url": "https://appinstall.cloud/install/phxmmeku5555",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/jauuq98e",
+        "className": "key"
+      },
+      {
+        "label": "Link iPA",
+        "url": "https://appinstall.cloud/install/phxmmeku5555",
+        "className": "ipa"
+      }
+    ]
+  },
+  {
     "type": "heading",
     "category": "pubg",
     "title": "HACK PUBG MOBILE Android"
