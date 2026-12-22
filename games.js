@@ -266,7 +266,7 @@ window.MONTER_IOS_GAMES = [
     "buttons": [
       {
         "label": "Link Tải TiPA",
-        "url": "https://drive.google.com/file/d/12ot7NI9oHfqBM5qKZICXMZuqAu38uB12/view?usp=drivesdk",
+        "url": "https://drive.google.com/file/d/1Y8bB2xMA-BT9subckNs9TqK6CpjTy1Zo/view?usp=drivesdk",
         "className": "install"
       },
       {
@@ -289,7 +289,7 @@ window.MONTER_IOS_GAMES = [
     "buttons": [
       {
         "label": "Link Tải IPA",
-        "url": "https://drive.google.com/file/d/1BLWt6u1rSmSGfIGNx5qu_7_ACuBC_g4V/view?usp=drivesdk",
+        "url": "https://drive.google.com/file/d/1p229QBX-IoOdp1baBrwwK4L0Ag4GpGem/view?usp=drivesdk",
         "className": "install"
       },
       {
@@ -395,52 +395,122 @@ window.MONTER_IOS_GAMES = [
 window.MONTER_ANDROID_GAMES = [
   {
     "type": "game",
-    "name": "Hack PUBG Mobile 4.7",
-    "description": "Thông tin tải xuống và Key sẽ được cập nhật.",
-    "image": "",
-    "status": "CHỜ CẬP NHẬT LINK",
-    "buttons": []
+    "name": "Hack Pubg Mobile 4.7",
+    "description": "Lưu Ý : Red Update Online",
+    "image": "assets/images/valorant-ios.webp",
+    "cover": "assets/images/valorant-ios.webp",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link APK",
+        "url": "https://t.me/monterhax/1211",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/tdycwra9",
+        "className": "key"
+      }
+    ]
   },
   {
     "type": "game",
     "name": "Hack Liên Quân",
-    "description": "Thông tin tải xuống và Key sẽ được cập nhật.",
-    "image": "",
-    "status": "CHỜ CẬP NHẬT LINK",
-    "buttons": []
+    "description": "Lưu Ý : Chấp Tố",
+    "image": "assets/images/valorant-ios.webp",
+    "cover": "assets/images/valorant-ios.webp",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link APK",
+        "url": "https://www.mediafire.com/file/w6yrbof4jfgu5t9/#LIE%CC%82N+QUA%CC%82N+1.64.1.14+V4.apk/file",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/xwpxstb9",
+        "className": "key"
+      }
+    ]
   },
   {
     "type": "game",
-    "name": "Hack Free Fire",
-    "description": "Thông tin tải xuống và Key sẽ được cập nhật.",
-    "image": "",
-    "status": "CHỜ CẬP NHẬT LINK",
-    "buttons": []
+    "name": "Hack Free Fire BR MOD",
+    "description": "Lưu Ý : Hỗ Trợ NoRoot & Root",
+    "image": "assets/images/valorant-ios.webp",
+    "cover": "assets/images/valorant-ios.webp",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link APK",
+        "url": "https://www.mediafire.com/file/y4ezuz70d1g5qio/BRModsV1.2_sign.apks/file",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/3uq92tvx",
+        "className": "key"
+      }
+    ]
   },
   {
     "type": "game",
     "name": "Hack Zing Speed",
-    "description": "Thông tin tải xuống và Key sẽ được cập nhật.",
-    "image": "",
-    "status": "CHỜ CẬP NHẬT LINK",
-    "buttons": []
+    "description": "Lưu Ý : Full Chức Năng",
+    "image": "assets/images/valorant-ios.webp",
+    "cover": "assets/images/valorant-ios.webp",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link APK",
+        "url": "https://www.mediafire.com/file/6fccnu3z1jasl4b/zing+speed+menu+t%E1%BB%B1+l%C3%A0m.apk/file?action=check",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/3uq92tvx",
+        "className": "key"
+      }
+    ]
   },
   {
     "type": "game",
     "name": "Hack FC Mobile",
-    "description": "Thông tin tải xuống và Key sẽ được cập nhật.",
-    "image": "",
-    "status": "CHỜ CẬP NHẬT LINK",
-    "buttons": []
+    "description": "Lưu Ý : Full Chức Năng",
+    "image": "assets/images/valorant-ios.webp",
+    "cover": "assets/images/valorant-ios.webp",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link APK",
+        "url": "https://www.mediafire.com/file/m9f5ypa203gglzd/FC+Mobile+VN_33.1.07.apk/file",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/3uq92tvx",
+        "className": "key"
+      }
+    ]
   },
   {
     "type": "game",
     "name": "Hack Đấu Trường Chân Lý",
-    "description": "Thông tin tải xuống và Key sẽ được cập nhật.",
-    "image": "",
-    "status": "CHỜ CẬP NHẬT LINK",
-    "buttons": []
-  }
+    "description": "Lưu Ý : Full Chức Năng",
+    "image": "assets/images/valorant-ios.webp",
+    "cover": "assets/images/valorant-ios.webp",
+    "status": "ĐANG HOẠT ĐỘNG",
+    "buttons": [
+      {
+        "label": "Link APK",
+        "url": "https://anotepad.com/notes/eadpme8h#",
+        "className": "install"
+      },
+      {
+        "label": "Lấy Key",
+        "url": "https://link4sub.com/3uq92tvx",
+        "className": "key"
+      }
 ];
 
 document.addEventListener("DOMContentLoaded", () => {
