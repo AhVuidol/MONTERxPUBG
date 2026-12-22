@@ -1,1 +1,0 @@
-MONTER: Trang chủ có 2 lựa chọn iOS / Android. Dữ liệu game iOS và URL cũ được giữ nguyên. Android có 6 mục; URL tải/Key cần bổ sung khi có liên kết thực tế. Giữ thư mục assets gốc cạnh các file này để ảnh và nhạc tiếp tục hoạt động.
